@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Add Activity</h2>
+<form method="post">
+    <label>Activity Type:
+        <select name="activity_type" required>
+            <option value="car">Car (km)</option>
+            <option value="bus">Bus (km)</option>
+            <option value="train">Train (km)</option>
+            <option value="flight">Flight (km)</option>
+            <option value="electricity">Electricity (kWh)</option>
+        </select>
+    </label><br>
+    <label>Value: <input type="number" name="value" step="0.01" required></label><br>
+    <label>Unit: <input type="text" name="unit" required></label><br>
+    <label>Date: <input type="date" name="date" required></label><br>
+    <button type="submit">Add</button>
+</form>
+{% endblock %}

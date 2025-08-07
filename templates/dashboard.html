@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Your Dashboard</h2>
+<p><strong>Weekly CO₂ Emissions:</strong> {{ total_weekly }} kg</p>
+<p><strong>Monthly CO₂ Emissions:</strong> {{ total_monthly }} kg</p>
+<p><strong>Suggestion:</strong> {{ suggestion }}</p>
+<div id="emissions-chart"></div>
+<script>
+    var graphs = {{ graphJSON | safe }};
+    Plotly.newPlot('emissions-chart', graphs);
+</script>
+{% endblock %}
